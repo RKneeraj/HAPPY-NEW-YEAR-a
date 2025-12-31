@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2025 Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c0c1d 0%, #1a1a2e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Floating animation for container */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotateX(15deg); }
+            50% { transform: translateY(-10px) rotateX(15deg); }
+        }
+
+        /* Enhanced 3D Text Styling */
+        .new-year-text {
+            font-family: 'Arial Black', 'Arial Bold', sans-serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 60px;
+            margin-top: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #ffd700;
+            text-shadow: 
+                0 1px 0 #ffaa00,
+                0 2px 0 #ff9900,
+                0 3px 0 #ff8800,
+                0 4px 0 #ff7700,
+                0 5px 0 #ff6600,
+                0 6px 1px rgba(0,0,0,.1),
+                0 0 5px rgba(0,0,0,.1),
+                0 1px 3px rgba(0,0,0,.3),
+                0 3px 5px rgba(0,0,0,.2),
+                0 5px 10px rgba(0,0,0,.25),
+                0 10px 10px rgba(0,0,0,.2),
+                0 20px 20px rgba(0,0,0,.15);
+            transform: perspective(500px) rotateX(15deg);
+            animation: glow 2s ease-in-out infinite alternate, float 6s ease-in-out infinite;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Add a shine effect to 3D text */
+        .new-year-text::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 5s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            20%, 100% { left: 100%; }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 1px 0 #ffaa00,
+                    0 2px 0 #ff9900,
+                    0 3px 0 #ff8800,
+                    0 4px 0 #ff7700,
+                    0 5px 0 #ff6600,
+                    0 6px 1px rgba(0,0,0,.1),
+                    0 0 5px rgba(0,0,0,.1),
+                    0 1px 3px rgba(0,0,0,.3),
+                    0 3px 5px rgba(0,0,0,.2),
+                    0 5px 10px rgba(0,0,0,.25),
+                    0 10px 10px rgba(0,0,0,.2),
+                    0 20px 20px rgba(0,0,0,.15);
+            }
+            to {
+                text-shadow: 
+                    0 1px 0 #ffcc00,
+                    0 2px 0 #ffbb00,
+                    0 3px 0 #ffaa00,
+                    0 4px 0 #ff9900,
+                    0 5px 0 #ff8800,
+                    0 6px 1px rgba(0,0,0,.1),
+                    0 0 15px rgba(255, 215, 0, 0.7),
+                    0 1px 3px rgba(0,0,0,.3),
+                    0 3px 5px rgba(0,0,0,.2),
+                    0 5px 15px rgba(0,0,0,.25),
+                    0 10px 15px rgba(0,0,0,.2),
+                    0 20px 25px rgba(0,0,0,.15),
+                    0 0 25px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        /* Envelope Container with Floating Animation */
+        .envelope-container {
+            position: relative;
+            width: 280px;
+            height: 200px;
+            margin: 30px 0 80px;
+            cursor: pointer;
+            z-index: 10;
+            animation: envelope-float 4s ease-in-out infinite;
+        }
+
+        @keyframes envelope-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            transform-style: preserve-3d;
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #d32f2f 0%, #b71c1c 100%);
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            border-radius: 8px;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(183, 28, 28, 0.5);
+            transition: all 0.6s ease;
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #f44336 0%, #d32f2f 100%);
+            clip-path: polygon(0% 0%, 100% 0%, 50% 50%);
+            border-radius: 8px;
+            transform-origin: top;
+            transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 3;
+            box-shadow: 0 10px 30px rgba(183, 28, 28, 0.5);
+        }
+
+        /* Heart seal on envelope */
+        .envelope-seal {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #ffd700 0%, #ffaa00 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(255, 170, 0, 0.5);
+            transition: all 0.5s ease;
+        }
+
+        .envelope-seal i {
+            color: #b71c1c;
+            font-size: 20px;
+        }
+
+        .envelope-open .envelope-front {
+            transform: rotateX(180deg);
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(183, 28, 28, 0.3);
+        }
+
+        .envelope-open .envelope {
+            transform: translateY(-40px) scale(1.05);
+            animation: none;
+        }
+
+        .envelope-open .envelope-back {
+            box-shadow: 0 5px 20px rgba(183, 28, 28, 0.4);
+        }
+
+        .envelope-open .envelope-seal {
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+        }
+
+        .tap-hint {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ffd700;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            white-space: nowrap;
+            animation: pulse 2s infinite, hint-float 3s ease-in-out infinite;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        @keyframes hint-float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .tap-hint i {
+            margin-right: 8px;
+            animation: hand-bounce 1s infinite;
+        }
+
+        @keyframes hand-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; box-shadow: 0 0 0 rgba(255, 215, 0, 0); }
+            50% { opacity: 1; box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+            100% { opacity: 0.6; box-shadow: 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        /* Paper Styling with Enhanced Animation */
+        .paper {
+            position: absolute;
+            width: 260px;
+            background: linear-gradient(to bottom, #fff9e6 0%, #fff0cc 100%);
+            color: #333;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            z-index: 1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8) rotate(-5deg);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) 0.4s;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        /* Paper unfolding effect */
+        .paper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 215, 0, 0.1) 50%, transparent 100%);
+            animation: paper-shine 3s infinite;
+            z-index: 0;
+        }
+
+        @keyframes paper-shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .envelope-open .paper {
+            transform: translate(-50%, -150px) scale(1) rotate(0deg);
+            opacity: 1;
+            animation: paper-float 5s ease-in-out infinite;
+        }
+
+        @keyframes paper-float {
+            0%, 100% { transform: translate(-50%, -150px) scale(1) rotate(0deg); }
+            50% { transform: translate(-50%, -155px) scale(1) rotate(0deg); }
+        }
+
+        .paper-content {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .paper-content h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #b71c1c;
+            font-size: 1.6rem;
+            font-weight: normal;
+            border-bottom: 1px solid #ffd700;
+            padding-bottom: 10px;
+            animation: title-glow 3s infinite alternate;
+        }
+
+        @keyframes title-glow {
+            from { text-shadow: 0 0 5px rgba(183, 28, 28, 0.3); }
+            to { text-shadow: 0 0 10px rgba(183, 28, 28, 0.5); }
+        }
+
+        .paper-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+            opacity: 0;
+            animation: fadeInUp 0.5s forwards;
+        }
+
+        .paper-content p:nth-child(2) { animation-delay: 0.8s; }
+        .paper-content p:nth-child(3) { animation-delay: 1s; }
+        .paper-content p:nth-child(4) { animation-delay: 1.2s; }
+        .paper-content p:nth-child(5) { animation-delay: 1.4s; }
+        .paper-content p:nth-child(6) { animation-delay: 1.6s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .paper-content .signature {
+            text-align: right;
+            margin-top: 20px;
+            font-style: italic;
+            color: #555;
+            opacity: 0;
+            animation: fadeIn 1s 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .paper-content .year {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 25px;
+            color: #b71c1c;
+            font-weight: bold;
+            opacity: 0;
+            animation: zoomIn 1s 2.2s forwards, year-pulse 2s infinite 3.2s;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes year-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Enhanced Decorative elements */
+        .decoration {
+            position: absolute;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #ffd700;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: twinkle 3s infinite alternate, star-float 10s infinite linear;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+            100% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+        }
+
+        @keyframes star-float {
+            0% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(0) translateX(20px); }
+            75% { transform: translateY(20px) translateX(10px); }
+            100% { transform: translateY(0) translateX(0); }
+        }
+
+        /* Enhanced Snowflakes */
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite, snowflake-spin linear infinite;
+            filter: blur(0.5px);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        @keyframes snowflake-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Fireworks effect */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        /* Footer with animation */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            opacity: 0.7;
+            animation: footer-glow 4s infinite alternate;
+        }
+
+        @keyframes footer-glow {
+            from { opacity: 0.5; }
+            to { opacity: 0.9; }
+        }
+
+        /* Confetti effect */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            z-index: 100;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .new-year-text {
+                font-size: 2.2rem;
+                margin-bottom: 40px;
+            }
+            
+            .envelope-container {
+                width: 240px;
+                height: 170px;
+                margin: 20px 0 60px;
+            }
+            
+            .envelope-seal {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .envelope-seal i {
+                font-size: 16px;
+            }
+            
+            .paper {
+                width: 230px;
+                padding: 20px;
+            }
+            
+            .paper-content {
+                font-size: 0.85rem;
+            }
+            
+            .paper-content h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .new-year-text {
+                font-size: 1.8rem;
+            }
+            
+            .envelope-container {
+                width: 220px;
+                height: 160px;
+            }
+            
+            .paper {
+                width: 210px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Enhanced 3D Text -->
+        <h1 class="new-year-text">HAPPY NEW YEAR</h1>
+        
+        <!-- Animated Envelope with Seal -->
+        <div class="envelope-container" id="envelope">
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-front"></div>
+                <div class="envelope-seal">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+            
+            <!-- Paper with animated message -->
+            <div class="paper">
+                <div class="paper-content">
+                    <h2>Happy New Year, Anshika.</h2>
+                    <p>मुझे लगता है कि कहीं न कहीं मेरी वजह से तुम्हें असहजता हुई होगी, और उसके लिए मैं sincerely sorry हूँ।</p>
+                    <p>अब समझ में आता है कि किसी भी रिश्ते में जबरदस्ती नहीं होनी चाहिए।</p>
+                    <p>आज ये सब सोचने पर थोड़ा बचपना सा लगता है, इसलिए बस यही कहना था—<br>आज के बाद मैं तुम्हें किसी भी तरह से परेशान नहीं करूँगा।<br>ना सामने आकर, ना कोई मैसेज, ना कोई स्टोरी।</p>
+                    <p>अगर तुमने ये पढ़ लिया, तो धन्यवाद—मेरी भावना समझने के लिए।</p>
+                    <p class="signature">Take care.</p>
+                    <div class="year">2025</div>
+                </div>
+            </div>
+            
+            <div class="tap-hint">
+                <i class="fas fa-hand-point-up"></i> Tap to open the envelope
+            </div>
+        </div>
+        
+        <!-- Decorative stars -->
+        <div id="stars-container"></div>
+        
+        <!-- Snowflakes -->
+        <div id="snowflakes-container"></div>
+        
+        <!-- Confetti container -->
+        <div id="confetti-container"></div>
+        
+        <!-- Fireworks container -->
+        <div id="fireworks-container"></div>
+        
+        <div class="footer">
+            Made with <i class="fas fa-heart" style="color:#f44336;"></i> | Happy New Year 2025
+        </div>
+    </div>
+
+    <script>
+        // Envelope interaction
+        const envelope = document.getElementById('envelope');
+        let isOpen = false;
+        
+        envelope.addEventListener('click', function() {
+            isOpen = !isOpen;
+            envelope.classList.toggle('envelope-open', isOpen);
+            
+            // Update tap hint text
+            const tapHint = document.querySelector('.tap-hint');
+            if (isOpen) {
+                tapHint.innerHTML = '<i class="fas fa-hand-point-down"></i> Tap to close the envelope';
+                createConfetti();
+                createFireworks();
+            } else {
+                tapHint.innerHTML = '<i class="fas fa-hand-point-up"></i> Tap to open the envelope';
+            }
+        });
+        
+        // Create decorative stars
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 25; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star', 'decoration');
+            
+            // Random position
+            const xPos = Math.random() * 100;
+            const yPos = Math.random() * 100;
+            
+            // Random size
+            const size = Math.random() * 12 + 4;
+            
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${xPos}vw`;
+            star.style.top = `${yPos}vh`;
+            
+            // Random animation delays
+            star.style.animationDelay = `${Math.random() * 5}s`;
+            star.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            
+            starsContainer.appendChild(star);
+        }
+        
+        // Create enhanced snowflakes
+        const snowflakesContainer = document.getElementById('snowflakes-container');
+        for (let i = 0; i < 50; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            
+            // Random position
+            const xPos = Math.random() * 100;
+            
+            // Random size
+            const size = Math.random() * 6 + 2;
+            
+            // Random opacity
+            const opacity = Math.random() * 0.7 + 0.3;
+            
+            // Random animation duration
+            const duration = Math.random() * 15 + 10;
+            
+            // Random animation delay
+            const delay = Math.random() * 10;
+            
+            // Random spin duration
+            const spinDuration = Math.random() * 10 + 5;
+            
+            snowflake.style.width = `${size}px`;
+            snowflake.style.height = `${size}px`;
+            snowflake.style.left = `${xPos}vw`;
+            snowflake.style.opacity = opacity;
+            snowflake.style.animationDuration = `${duration}s, ${spinDuration}s`;
+            snowflake.style.animationDelay = `${delay}s`;
+            
+            // Random color for some snowflakes
+            if (Math.random() > 0.7) {
+                snowflake.style.background = 'linear-gradient(45deg, #ffd700, #ffffff)';
+            }
+            
+            snowflakesContainer.appendChild(snowflake);
+        }
+        
+        // Confetti effect
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti-container');
+            const colors = ['#ffd700', '#f44336', '#4CAF50', '#2196F3', '#9C27B0'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // Random position
+                const startX = Math.random() * window.innerWidth;
+                
+                // Random color
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Random size
+                const size = Math.random() * 8 + 4;
+                
+                // Random animation duration
+                const duration = Math.random() * 3 + 2;
+                
+                // Random delay
+                const delay = Math.random() * 1;
+                
+                confetti.style.left = `${startX}px`;
+                confetti.style.top = `-10px`;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.backgroundColor = color;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                
+                // Animation
+                confetti.style.animation = `confetti-fall ${duration}s ease-in ${delay}s forwards`;
+                
+                // Create keyframes for confetti fall
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes confetti-fall {
+                        0% {
+                            transform: translateY(0) rotate(0deg);
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 720}deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                confettiContainer.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, (duration + delay) * 1000);
+            }
+        }
+        
+        // Fireworks effect
+        function createFireworks() {
+            const fireworksContainer = document.getElementById('fireworks-container');
+            const colors = ['#ffd700', '#f44336', '#4CAF50', '#2196F3', '#9C27B0'];
+            
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const centerX = Math.random() * window.innerWidth;
+                    const centerY = Math.random() * (window.innerHeight / 2);
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    for (let j = 0; j < 30; j++) {
+                        const firework = document.createElement('div');
+                        firework.classList.add('firework');
+                        
+                        const angle = (j / 30) * Math.PI * 2;
+                        const speed = Math.random() * 5 + 2;
+                        const size = Math.random() * 4 + 2;
+                        
+                        firework.style.left = `${centerX}px`;
+                        firework.style.top = `${centerY}px`;
+                        firework.style.width = `${size}px`;
+                        firework.style.height = `${size}px`;
+                        firework.style.backgroundColor = color;
+                        
+                        const duration = Math.random() * 1 + 0.5;
+                        
+                        firework.style.animation = `firework-explode ${duration}s ease-out forwards`;
+                        
+                        // Create keyframes for firework explosion
+                        const style = document.createElement('style');
+                        style.textContent = `
+                            @keyframes firework-explode {
+                                0% {
+                                    transform: translate(0, 0) scale(1);
+                                    opacity: 1;
+                                }
+                                100% {
+                                    transform: translate(${Math.cos(angle) * speed * 50}px, ${Math.sin(angle) * speed * 50}px) scale(0);
+                                    opacity: 0;
+                                }
+                            }
+                        `;
+                        document.head.appendChild(style);
+                        
+                        fireworksContainer.appendChild(firework);
+                        
+                        // Remove firework after animation
+                        setTimeout(() => {
+                            firework.remove();
+                        }, duration * 1000);
+                    }
+                }, i * 300);
+            }
+        }
+        
+        // Add hover effect for non-touch devices
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.matchMedia("(hover: hover)").matches) {
+                envelope.addEventListener('mouseenter', function() {
+                    if (!isOpen) {
+                        envelope.style.transform = 'scale(1.05)';
+                        envelope.style.animation = 'envelope-float 2s ease-in-out infinite';
+                    }
+                });
+                
+                envelope.addEventListener('mouseleave', function() {
+                    if (!isOpen) {
+                        envelope.style.transform = 'scale(1)';
+                        envelope.style.animation = 'envelope-float 4s ease-in-out infinite';
+                    }
+                });
+            }
+            
+            // Add some initial confetti
+            setTimeout(() => {
+                createConfetti();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
